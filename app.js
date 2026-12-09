@@ -17,8 +17,7 @@ formatInput.addEventListener("change", () => {
   qualityWrap.hidden = formatInput.value === "mp3";
 });
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+prepareButton.addEventListener("click", () => {
   const raw = urlInput.value.trim();
   const youtubeId = getYouTubeVideoId(raw);
   if (youtubeId) {
