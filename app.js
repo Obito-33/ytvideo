@@ -11,6 +11,7 @@ const prepareButton = document.querySelector("#prepare");
 const downloadButton = document.querySelector("#download");
 const youtubePreview = document.querySelector("#youtube-preview");
 const youtubeFrame = document.querySelector("#youtube-frame");
+const youtubeOpenLink = document.querySelector("#youtube-open-link");
 
 formatInput.addEventListener("change", () => {
   qualityWrap.hidden = formatInput.value === "mp3";
@@ -90,7 +91,7 @@ downloadButton.addEventListener("click", async () => {
 function getYouTubeVideoId(raw) {
   try {
     const parsed = new URL(raw);
-    const host = parsed.hostname.toLowerCase().replace(/^www\\./, "");
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
     if (host === "youtu.be") return parsed.pathname.split("/").filter(Boolean)[0] || null;
     if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
       if (parsed.pathname === "/watch") return parsed.searchParams.get("v");
@@ -107,7 +108,8 @@ function showYouTubePreview(videoId) {
     hideYouTubePreview();
     return;
   }
-  youtubeFrame.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+  youtubeFrame.src = `https://www.youtube.com/embed/${videoId}`;
+  youtubeOpenLink.href = `https://www.youtube.com/watch?v=${videoId}`;
   youtubePreview.hidden = false;
 }
 
